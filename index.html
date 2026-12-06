@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff9ec4" />
+  <title>For Rithu • 7 December 2026 🐱🎀</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffd6e7'/%3E%3Cpath d='M16 26 L18 10 L29 19 Q32 18 35 19 L46 10 L48 26 Q52 34 48 43 Q42 52 32 52 Q22 52 16 43 Q12 34 16 26 Z' fill='%23ffffff' stroke='%23e86f9e' stroke-width='2.5'/%3E%3Ccircle cx='25' cy='34' r='2.8' fill='%234a2c3a'/%3E%3Ccircle cx='39' cy='34' r='2.8' fill='%234a2c3a'/%3E%3Cellipse cx='32' cy='38' rx='2.5' ry='1.8' fill='%23ff75a0'/%3E%3Ccircle cx='20' cy='39' r='3.5' fill='%23ffb3cc' opacity='0.75'/%3E%3Ccircle cx='44' cy='39' r='3.5' fill='%23ffb3cc' opacity='0.75'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="state-locked">
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <main id="lock-screen" class="lock-screen" aria-label="Birthday Countdown Lock Screen">
+    <section class="lock-card">
+      <div class="lock-ribbon">
+        <span>🎀 Birthday Countdown • Asia/Kolkata (IST)</span>
+      </div>
+
+      <h1 class="lock-title">Something special is waiting for you, Rithu!</h1>
+      <p class="lock-subtitle">
+        Our little guard kitten is keeping your friendship surprise safe until midnight hits!
+      </p>
+
+      <div class="lock-stage">
+        <div id="locked-speech" class="lock-speech" role="status" aria-live="polite" hidden>
+          <span id="locked-speech-text">Shhh! No peeking yet, Rithu! 🐾</span>
+        </div>
+        <button
+          type="button"
+          id="locked-scene-btn"
+          class="locked-scene-btn"
+          aria-label="Tap the guard kitten and locked gift box"
+        >
+          <span id="locked-scene-slot" class="locked-scene-slot"></span>
+        </button>
+        <p class="lock-hint">Tap the kitten or locked gift box to say hi 🐾</p>
+      </div>
+
+      <div class="lock-date-pill">
+        <span>📅</span>
+        <span><strong>7 December 2026</strong> • 12:00 AM IST</span>
+      </div>
+
+      <div class="countdown-grid" role="timer" aria-label="Time remaining until 7 December 2026 midnight IST">
+        <div class="countdown-tile">
+          <span id="cd-days" class="countdown-value" aria-live="off">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-tile">
+          <span id="cd-hours" class="countdown-value" aria-live="off">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-tile">
+          <span id="cd-minutes" class="countdown-value" aria-live="off">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-tile">
+          <span id="cd-seconds" class="countdown-value" aria-live="off">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="lock-clock-row">
+        <span class="ist-dot" aria-hidden="true"></span>
+        <span>Current IST: <strong id="ist-clock">--:--:--</strong></span>
+      </div>
+
+      <p class="lock-footer-note">
+        ✨ This page unlocks automatically the moment the clock reaches midnight on 7 December 2026 (Asia/Kolkata).
+      </p>
+    </section>
+  </main>
+
+  <div id="unlock-overlay" class="unlock-overlay" hidden aria-live="polite">
+    <div class="unlock-card">
+      <div class="unlock-badge" aria-hidden="true">🎂🐱✨</div>
+      <h2 class="unlock-heading">IT'S YOUR BIRTHDAY, RITHU! 🎂🐱</h2>
+      <p class="unlock-subtext">
+        The countdown hit zero! Opening your pink cat birthday celebration now...
+      </p>
+      <button type="button" id="unlock-enter-btn" class="btn-pastel btn-primary">
+        Enter My Birthday Celebration 🎉
+      </button>
+    </div>
+  </div>
+
+  <div id="birthday-root" hidden></div>
+
+  <script defer src="js/illustrations.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/birthday.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
