@@ -681,7 +681,9 @@
         trackNameEl.textContent = state.trackName;
       }
       if (statusLabelEl) {
-        if (!state.isPlaying) {
+        if (!state.isPlaying && state.pendingAutoStart) {
+          statusLabelEl.textContent = 'Tap anywhere to start 🎵';
+        } else if (!state.isPlaying) {
           statusLabelEl.textContent = 'Paused • Click Play';
         } else if (state.isMuted) {
           statusLabelEl.textContent = 'Playing (Muted)';

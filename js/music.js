@@ -27,11 +27,22 @@
   let audioCtx = null;
   let masterGain = null;
   let isPlaying = false;
+  let pendingAutoStart = false;
   let isMuted = false;
   let trackIndex = 0;
   let noteIndex = 0;
   let timerId = null;
+  let gestureHandler = null;
   const listeners = [];
+
+  function clearGestureListeners() {
+    if (!gestureHandler) return;
+    window.removeEventListener('pointerdown', gestureHandler, { capture: true });
+    window.removeEventListener('touchstart', gestureHandler, { capture: true });
+    window.removeEventListener('click', gestureHandler, { capture: true });
+    window.removeEventListener('keydown', gestureHandler, { capture: true });
+    gestureHandler = null;
+  }
 
   function notify() {
     const state = getState();
@@ -102,6 +113,8 @@
   }
 
   function play() {
+    clearGestureListeners();
+    pendingAutoStart = false;
     if (isPlaying) return;
     const ctx = ensureContext();
     if (!ctx) return;
@@ -111,6 +124,8 @@
   }
 
   function pause() {
+    clearGestureListeners();
+    pendingAutoStart = false;
     if (!isPlaying) return;
     isPlaying = false;
     if (timerId !== null) {
@@ -118,6 +133,49 @@
       timerId = null;
     }
     notify();
+  }
+
+  function autoStart() {
+    if (isPlaying) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    function startNow() {
+      clearGestureListeners();
+      pendingAutoStart = false;
+      if (isPlaying) return;
+      isPlaying = true;
+      scheduleNext();
+      notify();
+    }
+
+    if (ctx.state === 'running') {
+      startNow();
+      return;
+    }
+
+    if (!gestureHandler) {
+      gestureHandler = function (e) {
+        if (e && e.target && e.target.closest && e.target.closest('#music-player')) {
+          return;
+        }
+        clearGestureListeners();
+        play();
+      };
+      window.addEventListener('pointerdown', gestureHandler, { capture: true });
+      window.addEventListener('touchstart', gestureHandler, { capture: true });
+      window.addEventListener('click', gestureHandler, { capture: true });
+      window.addEventListener('keydown', gestureHandler, { capture: true });
+    }
+
+    pendingAutoStart = true;
+    notify();
+
+    ctx.resume().then(function () {
+      if (!isPlaying && ctx.state === 'running') {
+        startNow();
+      }
+    }).catch(function () {});
   }
 
   function togglePlay() {
@@ -182,6 +240,7 @@
   function getState() {
     return {
       isPlaying: isPlaying,
+      pendingAutoStart: pendingAutoStart,
       isMuted: isMuted,
       trackIndex: trackIndex,
       trackName: TRACKS[trackIndex].name
@@ -198,6 +257,7 @@
   window.RithuMusic = {
     play: play,
     pause: pause,
+    autoStart: autoStart,
     togglePlay: togglePlay,
     toggleMute: toggleMute,
     nextTrack: nextTrack,

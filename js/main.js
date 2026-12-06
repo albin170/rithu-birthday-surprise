@@ -75,6 +75,9 @@
     if (window.RithuBirthday && birthdayRoot) {
       window.RithuBirthday.mount(birthdayRoot);
     }
+    if (window.RithuMusic) {
+      window.RithuMusic.autoStart();
+    }
     if (window.RithuEffects) {
       window.RithuEffects.initAmbientLayer('unlocked');
     }
@@ -109,6 +112,9 @@
     function enterSite() {
       if (entered) return;
       entered = true;
+      if (window.RithuMusic) {
+        window.RithuMusic.autoStart();
+      }
       unlockOverlay.classList.add('is-leaving');
       setTimeout(function () {
         finishTransitionIntoSite();
